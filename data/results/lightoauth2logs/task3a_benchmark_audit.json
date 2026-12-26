@@ -1,0 +1,1035 @@
+{
+  "audit_metadata": {
+    "task": "TASK 3A \u2014 AUDIT AND CORRECT LO2 BENCHMARK REPORT",
+    "study_title": "Computational Efficiency Comparison of Temporal Convolutional Networks (TCN) and 2-Layer LSTM for Anomaly Detection",
+    "workload": "LightOAuth2Logs (LO2v2)",
+    "audit_timestamp": "2026-10-14 08:15:00 UTC",
+    "auditor": "Antigravity Autonomous Research & Verification Agent",
+    "target_artifacts_audited": [
+      "data/results/lightoauth2logs/task3_lo2_benchmark_results.json",
+      "data/results/lightoauth2logs/task3_lo2_benchmark_results.md",
+      "run_task3_lo2_benchmark.py",
+      "data/results/lightoauth2logs/checkpoints/ (10 models)"
+    ],
+    "audit_verdict": "PASS WITH CORRECTIONS"
+  },
+  "forensic_reconciliation": {
+    "source_of_truth": "data/results/lightoauth2logs/task3_lo2_benchmark_results.json",
+    "epoch_array_verification": {
+      "fold_1": {
+        "tcn": {
+          "array_len": 7,
+          "recorded_epochs": 7,
+          "epochs_match": true,
+          "calculated_mean": 18.70577642857143,
+          "recorded_mean": 18.70577642857143,
+          "mean_match": true,
+          "calculated_median": 18.3388599,
+          "recorded_median": 18.3388599,
+          "median_match": true,
+          "best_epoch": 4,
+          "calculated_time_to_best": 75.6742806,
+          "recorded_time_to_best": 75.6742806,
+          "time_to_best_match": true
+        },
+        "lstm": {
+          "array_len": 4,
+          "recorded_epochs": 4,
+          "epochs_match": true,
+          "calculated_mean": 28.469465325,
+          "recorded_mean": 28.469465325,
+          "mean_match": true,
+          "calculated_median": 27.0398044,
+          "recorded_median": 27.0398044,
+          "median_match": true,
+          "best_epoch": 1,
+          "calculated_time_to_best": 34.5635787,
+          "recorded_time_to_best": 34.5635787,
+          "time_to_best_match": true
+        }
+      },
+      "fold_2": {
+        "tcn": {
+          "array_len": 4,
+          "recorded_epochs": 4,
+          "epochs_match": true,
+          "calculated_mean": 21.728168775,
+          "recorded_mean": 21.728168775,
+          "mean_match": true,
+          "calculated_median": 20.4900348,
+          "recorded_median": 20.4900348,
+          "median_match": true,
+          "best_epoch": 1,
+          "calculated_time_to_best": 26.1222275,
+          "recorded_time_to_best": 26.1222275,
+          "time_to_best_match": true
+        },
+        "lstm": {
+          "array_len": 10,
+          "recorded_epochs": 10,
+          "epochs_match": true,
+          "calculated_mean": 27.721745700000003,
+          "recorded_mean": 27.721745700000003,
+          "mean_match": true,
+          "calculated_median": 27.33745475,
+          "recorded_median": 27.33745475,
+          "median_match": true,
+          "best_epoch": 7,
+          "calculated_time_to_best": 195.73892709999998,
+          "recorded_time_to_best": 195.73892709999998,
+          "time_to_best_match": true
+        }
+      },
+      "fold_3": {
+        "tcn": {
+          "array_len": 4,
+          "recorded_epochs": 4,
+          "epochs_match": true,
+          "calculated_mean": 21.0702194,
+          "recorded_mean": 21.0702194,
+          "mean_match": true,
+          "calculated_median": 19.8364026,
+          "recorded_median": 19.8364026,
+          "median_match": true,
+          "best_epoch": 1,
+          "calculated_time_to_best": 25.0296971,
+          "recorded_time_to_best": 25.0296971,
+          "time_to_best_match": true
+        },
+        "lstm": {
+          "array_len": 5,
+          "recorded_epochs": 5,
+          "epochs_match": true,
+          "calculated_mean": 29.27215294,
+          "recorded_mean": 29.27215294,
+          "mean_match": true,
+          "calculated_median": 28.9585005,
+          "recorded_median": 28.9585005,
+          "median_match": true,
+          "best_epoch": 2,
+          "calculated_time_to_best": 58.379860900000004,
+          "recorded_time_to_best": 58.379860900000004,
+          "time_to_best_match": true
+        }
+      },
+      "fold_4": {
+        "tcn": {
+          "array_len": 15,
+          "recorded_epochs": 15,
+          "epochs_match": true,
+          "calculated_mean": 19.996453666666664,
+          "recorded_mean": 19.996453666666664,
+          "mean_match": true,
+          "calculated_median": 19.6857439,
+          "recorded_median": 19.6857439,
+          "median_match": true,
+          "best_epoch": 15,
+          "calculated_time_to_best": 299.946805,
+          "recorded_time_to_best": 299.946805,
+          "time_to_best_match": true
+        },
+        "lstm": {
+          "array_len": 7,
+          "recorded_epochs": 7,
+          "epochs_match": true,
+          "calculated_mean": 26.101613671428566,
+          "recorded_mean": 26.101613671428566,
+          "mean_match": true,
+          "calculated_median": 26.0666021,
+          "recorded_median": 26.0666021,
+          "median_match": true,
+          "best_epoch": 4,
+          "calculated_time_to_best": 104.62191879999999,
+          "recorded_time_to_best": 104.62191879999999,
+          "time_to_best_match": true
+        }
+      },
+      "fold_5": {
+        "tcn": {
+          "array_len": 9,
+          "recorded_epochs": 9,
+          "epochs_match": true,
+          "calculated_mean": 23.437812255555556,
+          "recorded_mean": 23.437812255555556,
+          "mean_match": true,
+          "calculated_median": 23.1060403,
+          "recorded_median": 23.1060403,
+          "median_match": true,
+          "best_epoch": 6,
+          "calculated_time_to_best": 145.5787864,
+          "recorded_time_to_best": 145.5787864,
+          "time_to_best_match": true
+        },
+        "lstm": {
+          "array_len": 4,
+          "recorded_epochs": 4,
+          "epochs_match": true,
+          "calculated_mean": 26.84121185,
+          "recorded_mean": 26.84121185,
+          "mean_match": true,
+          "calculated_median": 26.6324411,
+          "recorded_median": 26.6324411,
+          "median_match": true,
+          "best_epoch": 1,
+          "calculated_time_to_best": 28.4879488,
+          "recorded_time_to_best": 28.4879488,
+          "time_to_best_match": true
+        }
+      }
+    },
+    "recomputed_aggregates": {
+      "training_efficiency": {
+        "total_fit_wall_time_sec": {
+          "tcn": {
+            "mean": 162.69505940000002,
+            "std_sample": 92.29760966670602,
+            "std_population": 82.55349175019856,
+            "min": 84.3585585,
+            "max": 300.0546309,
+            "values": [
+              131.040432,
+              86.9842126,
+              84.3585585,
+              300.0546309,
+              211.037463
+            ]
+          },
+          "lstm": {
+            "mean": 165.58019991999998,
+            "std_sample": 69.26367661445168,
+            "std_population": 61.951315712590585,
+            "min": 107.4364376,
+            "max": 277.2968049,
+            "values": [
+              113.9486321,
+              277.2968049,
+              146.4322745,
+              182.7868505,
+              107.4364376
+            ]
+          },
+          "ratio_tcn_vs_lstm": 0.982575570500616,
+          "pct_change": -1.7424429499384102
+        },
+        "mean_epoch_wall_clock_time_including_val_overhead_sec": {
+          "tcn": {
+            "mean": 20.98768610515873,
+            "std_sample": 1.785209931714802,
+            "std_population": 1.596740304568822,
+            "min": 18.70577642857143,
+            "max": 23.437812255555556,
+            "values": [
+              18.70577642857143,
+              21.728168775,
+              21.0702194,
+              19.996453666666664,
+              23.437812255555556
+            ]
+          },
+          "lstm": {
+            "mean": 27.681237897285712,
+            "std_sample": 1.2604374724723237,
+            "std_population": 1.127369547934454,
+            "min": 26.101613671428566,
+            "max": 29.27215294,
+            "values": [
+              28.469465325,
+              27.721745700000003,
+              29.27215294,
+              26.101613671428566,
+              26.84121185
+            ]
+          },
+          "ratio_tcn_vs_lstm": 0.7581917464470287,
+          "pct_change": -24.18082535529713
+        },
+        "time_to_best_checkpoint_sec": {
+          "tcn": {
+            "mean": 114.47035931999999,
+            "std_sample": 114.75997376694795,
+            "std_population": 102.64444097559529,
+            "min": 25.0296971,
+            "max": 299.946805,
+            "values": [
+              75.6742806,
+              26.1222275,
+              25.0296971,
+              299.946805,
+              145.5787864
+            ]
+          },
+          "lstm": {
+            "mean": 84.35844686,
+            "std_sample": 69.0871696673513,
+            "std_population": 61.79344309970362,
+            "min": 28.4879488,
+            "max": 195.73892709999998,
+            "values": [
+              34.5635787,
+              195.73892709999998,
+              58.379860900000004,
+              104.62191879999999,
+              28.4879488
+            ]
+          },
+          "ratio_tcn_vs_lstm": 1.3569519542005468,
+          "pct_change": 35.69519542005468
+        },
+        "executed_epochs": {
+          "tcn": {
+            "mean": 7.8,
+            "std_sample": 4.54972526643093,
+            "std_population": 4.069397989875161,
+            "min": 4.0,
+            "max": 15.0,
+            "values": [
+              7.0,
+              4.0,
+              4.0,
+              15.0,
+              9.0
+            ]
+          },
+          "lstm": {
+            "mean": 6.0,
+            "std_sample": 2.5495097567963922,
+            "std_population": 2.280350850198276,
+            "min": 4.0,
+            "max": 10.0,
+            "values": [
+              4.0,
+              10.0,
+              5.0,
+              7.0,
+              4.0
+            ]
+          },
+          "ratio_tcn_vs_lstm": 1.3
+        }
+      },
+      "inference_efficiency": {
+        "batch_1": {
+          "batch_size": 1,
+          "latency_ms": {
+            "tcn": {
+              "mean": 0.8421778000000002,
+              "std_sample": 0.06315214204363934,
+              "std_population": 0.056484993013720015,
+              "min": 0.780217,
+              "max": 0.9409770000000001,
+              "values": [
+                0.80915,
+                0.8152300000000001,
+                0.780217,
+                0.9409770000000001,
+                0.865315
+              ]
+            },
+            "lstm": {
+              "mean": 1.1551182,
+              "std_sample": 0.020954632440107382,
+              "std_population": 0.018742393031840957,
+              "min": 1.124294,
+              "max": 1.182062,
+              "values": [
+                1.151179,
+                1.182062,
+                1.124294,
+                1.163163,
+                1.154893
+              ]
+            },
+            "ratio_tcn_vs_lstm": 0.7290836556812975,
+            "latency_reduction_pct": 27.091634431870247
+          },
+          "p95_latency_ms": {
+            "tcn": {
+              "mean": 1.134121,
+              "std_sample": 0.06735285511765628,
+              "std_population": 0.060242225008709606,
+              "min": 1.048435,
+              "max": 1.2128349999999999,
+              "values": [
+                1.048435,
+                1.08277,
+                1.1749,
+                1.2128349999999999,
+                1.151665
+              ]
+            },
+            "lstm": {
+              "mean": 1.3914159999999998,
+              "std_sample": 0.2644408615456395,
+              "std_population": 0.236523096977864,
+              "min": 1.21386,
+              "max": 1.859315,
+              "values": [
+                1.277264999999999,
+                1.859315,
+                1.21386,
+                1.3221349999999998,
+                1.284505
+              ]
+            },
+            "delta_ms": -0.25729499999999983
+          },
+          "throughput_seq_s": {
+            "tcn_arithmetic_mean": {
+              "mean": 1192.5161902610346,
+              "std_sample": 85.442652283747,
+              "std_population": 76.42223147373437,
+              "min": 1062.7252313287147,
+              "max": 1281.69470801072,
+              "values": [
+                1235.8647963912747,
+                1226.647694515658,
+                1281.69470801072,
+                1062.7252313287147,
+                1155.6485210588053
+              ]
+            },
+            "lstm_arithmetic_mean": {
+              "mean": 865.9413664910929,
+              "std_sample": 15.788622409329992,
+              "std_population": 14.12177319133535,
+              "min": 845.9793141138113,
+              "max": 889.4470663367412,
+              "values": [
+                868.6746370460198,
+                845.9793141138113,
+                889.4470663367412,
+                859.7247333348809,
+                865.8810816240119
+              ]
+            },
+            "tcn_harmonic_from_mean_lat": 1187.3977205288477,
+            "lstm_harmonic_from_mean_lat": 865.7122708308119,
+            "throughput_gain_pct": 37.71327209984958,
+            "ratio_tcn_vs_lstm": 1.3771327209984958
+          }
+        },
+        "batch_16": {
+          "batch_size": 16,
+          "latency_ms": {
+            "tcn": {
+              "mean": 2.2166254000000003,
+              "std_sample": 0.18265031947768384,
+              "std_population": 0.16336741218566198,
+              "min": 2.0548130000000002,
+              "max": 2.488172,
+              "values": [
+                2.0548130000000002,
+                2.0664230000000003,
+                2.165641,
+                2.308078,
+                2.488172
+              ]
+            },
+            "lstm": {
+              "mean": 3.1749162,
+              "std_sample": 0.11945708081231504,
+              "std_population": 0.1068456612360089,
+              "min": 3.0415039999999998,
+              "max": 3.3601539999999996,
+              "values": [
+                3.1056170000000005,
+                3.0415039999999998,
+                3.181096,
+                3.1862100000000004,
+                3.3601539999999996
+              ]
+            },
+            "ratio_tcn_vs_lstm": 0.6981681595249664,
+            "latency_reduction_pct": 30.183184047503364
+          },
+          "p95_latency_ms": {
+            "tcn": {
+              "mean": 2.544426,
+              "std_sample": 0.19217121075358803,
+              "std_population": 0.17188315622538458,
+              "min": 2.3457600000000003,
+              "max": 2.856775,
+              "values": [
+                2.44285,
+                2.3457600000000003,
+                2.5261649999999998,
+                2.5505799999999996,
+                2.856775
+              ]
+            },
+            "lstm": {
+              "mean": 4.467657,
+              "std_sample": 0.29339167069380134,
+              "std_population": 0.26241748788142905,
+              "min": 3.949405,
+              "max": 4.659095,
+              "values": [
+                4.539459999999999,
+                4.5686100000000005,
+                4.621715,
+                3.949405,
+                4.659095
+              ]
+            },
+            "delta_ms": -1.923231
+          },
+          "throughput_seq_s": {
+            "tcn_arithmetic_mean": {
+              "mean": 7256.031237905711,
+              "std_sample": 574.9884993518526,
+              "std_population": 514.2853483325345,
+              "min": 6430.423620232043,
+              "max": 7786.596639207557,
+              "values": [
+                7786.596639207557,
+                7742.848390673157,
+                7388.112803553314,
+                6932.17473586248,
+                6430.423620232043
+              ]
+            },
+            "lstm_arithmetic_mean": {
+              "mean": 5045.110058851417,
+              "std_sample": 186.37956664250703,
+              "std_population": 166.70295225183918,
+              "min": 4761.686517939357,
+              "max": 5260.555304217914,
+              "values": [
+                5151.955311939623,
+                5260.555304217914,
+                5029.713029723089,
+                5021.640130437102,
+                4761.686517939357
+              ]
+            },
+            "tcn_harmonic_from_mean_lat": 7218.179490318931,
+            "lstm_harmonic_from_mean_lat": 5039.503089876828,
+            "throughput_gain_pct": 43.823051494691036,
+            "ratio_tcn_vs_lstm": 1.4382305149469103
+          }
+        },
+        "batch_64": {
+          "batch_size": 64,
+          "latency_ms": {
+            "tcn": {
+              "mean": 4.6588104,
+              "std_sample": 0.7656019490066622,
+              "std_population": 0.6847752006740898,
+              "min": 3.987265,
+              "max": 5.898103,
+              "values": [
+                3.987265,
+                4.3322590000000005,
+                4.205014,
+                4.871411,
+                5.898103
+              ]
+            },
+            "lstm": {
+              "mean": 7.695088,
+              "std_sample": 0.7834599416878314,
+              "std_population": 0.700747874904805,
+              "min": 7.0668169999999995,
+              "max": 9.019181,
+              "values": [
+                7.162573999999998,
+                7.0668169999999995,
+                7.541374000000001,
+                9.019181,
+                7.685494000000001
+              ]
+            },
+            "ratio_tcn_vs_lstm": 0.6054265266362127,
+            "latency_reduction_pct": 39.45734733637873
+          },
+          "p95_latency_ms": {
+            "tcn": {
+              "mean": 5.133619,
+              "std_sample": 0.9648671329540662,
+              "std_population": 0.8630033994162478,
+              "min": 4.10855,
+              "max": 6.51901,
+              "values": [
+                4.10855,
+                4.95155,
+                4.450875,
+                5.638109999999999,
+                6.51901
+              ]
+            },
+            "lstm": {
+              "mean": 9.844527,
+              "std_sample": 1.3689132229281369,
+              "std_population": 1.2243932087062552,
+              "min": 9.027435,
+              "max": 12.27414,
+              "values": [
+                9.436895,
+                9.113645,
+                9.370519999999999,
+                12.27414,
+                9.027435
+              ]
+            },
+            "delta_ms": -4.710907999999999
+          },
+          "throughput_seq_s": {
+            "tcn_arithmetic_mean": {
+              "mean": 14006.549067553893,
+              "std_sample": 2058.651490668813,
+              "std_population": 1841.313870046696,
+              "min": 10850.946482284218,
+              "max": 16051.102698215442,
+              "values": [
+                16051.102698215442,
+                14772.893310395337,
+                15219.92554602672,
+                13137.877300847742,
+                10850.946482284218
+              ]
+            },
+            "lstm_arithmetic_mean": {
+              "mean": 8380.325550959706,
+              "std_sample": 779.2192790050788,
+              "std_population": 696.9549108934923,
+              "min": 7095.987983831348,
+              "max": 9056.41111125419,
+              "values": [
+                8935.33525796732,
+                9056.41111125419,
+                8486.517178434591,
+                7095.987983831348,
+                8327.376223311083
+              ]
+            },
+            "tcn_harmonic_from_mean_lat": 13737.412451899738,
+            "lstm_harmonic_from_mean_lat": 8316.993905722715,
+            "throughput_gain_pct": 67.13609730769801,
+            "ratio_tcn_vs_lstm": 1.67136097307698
+          }
+        }
+      },
+      "detection_metrics": {
+        "macro_f1": {
+          "tcn": {
+            "mean": 0.49984960758835173,
+            "std_sample": 0.0011113005775473463,
+            "std_population": 0.000993977453932257,
+            "min": 0.4979826079520788,
+            "max": 0.5007764956538849,
+            "values": [
+              0.4979826079520788,
+              0.5007764956538849,
+              0.5002804278268752,
+              0.49973018651021495,
+              0.5004783199987052
+            ]
+          },
+          "lstm": {
+            "mean": 0.499693113524735,
+            "std_sample": 0.0004380814283403746,
+            "std_population": 0.0003918319413797122,
+            "min": 0.4989833674127014,
+            "max": 0.5000766865856354,
+            "values": [
+              0.4997001102196704,
+              0.5000340960080281,
+              0.4989833674127014,
+              0.4996713073976397,
+              0.5000766865856354
+            ]
+          }
+        },
+        "roc_auc": {
+          "tcn": {
+            "mean": 0.5016103851099883,
+            "std_sample": 0.008562791331333936,
+            "std_population": 0.007658793397603442,
+            "min": 0.4894624936564672,
+            "max": 0.5112111710367169,
+            "values": [
+              0.5028782692828329,
+              0.5073053637481757,
+              0.4894624936564672,
+              0.5112111710367169,
+              0.4971946278257493
+            ]
+          },
+          "lstm": {
+            "mean": 0.5013643619604778,
+            "std_sample": 0.012595418324584304,
+            "std_population": 0.011265684631526806,
+            "min": 0.48770560479214864,
+            "max": 0.5150266373576267,
+            "values": [
+              0.5138470844821568,
+              0.5150266373576267,
+              0.4988352265798959,
+              0.4914072565905607,
+              0.48770560479214864
+            ]
+          }
+        },
+        "pr_auc": {
+          "tcn": {
+            "mean": 0.9816691711618486,
+            "std_sample": 0.0007037896148464566,
+            "std_population": 0.0006294885682620289,
+            "min": 0.9807716400815487,
+            "max": 0.9827413836095681,
+            "values": [
+              0.9816545376991402,
+              0.9816699429723205,
+              0.9807716400815487,
+              0.9827413836095681,
+              0.9815083514466649
+            ]
+          },
+          "lstm": {
+            "mean": 0.9814989060105745,
+            "std_sample": 0.000764454897663308,
+            "std_population": 0.0006837492467631207,
+            "min": 0.980600222252237,
+            "max": 0.9822889189615612,
+            "values": [
+              0.982216866309231,
+              0.9822889189615612,
+              0.9815142052986722,
+              0.9808743172311716,
+              0.980600222252237
+            ]
+          }
+        },
+        "normal_f1": {
+          "tcn": {
+            "mean": 0.018153008633932426,
+            "std_sample": 0.00435761236558461,
+            "std_population": 0.0038975669876163415,
+            "min": 0.010448171569975254,
+            "max": 0.020790448744339236,
+            "values": [
+              0.010448171569975254,
+              0.020790448744339236,
+              0.019991840065279477,
+              0.019045689393171916,
+              0.020488893396896236
+            ]
+          },
+          "lstm": {
+            "mean": 0.017039200306905485,
+            "std_sample": 0.0035380168531974126,
+            "std_population": 0.0031644984757157237,
+            "min": 0.012394986916402699,
+            "max": 0.01968943468994215,
+            "values": [
+              0.01942324843920325,
+              0.019647559246505974,
+              0.012394986916402699,
+              0.014040772242473337,
+              0.01968943468994215
+            ]
+          }
+        },
+        "anomaly_f1": {
+          "tcn": {
+            "mean": 0.9815462065427711,
+            "std_sample": 0.0022237358270917767,
+            "std_population": 0.001988969789351572,
+            "min": 0.980414683627258,
+            "max": 0.9855170443341824,
+            "values": [
+              0.9855170443341824,
+              0.9807625425634307,
+              0.9805690155884709,
+              0.980414683627258,
+              0.9804677466005142
+            ]
+          },
+          "lstm": {
+            "mean": 0.9823470267425645,
+            "std_sample": 0.00282860114255625,
+            "std_population": 0.002529977774395739,
+            "min": 0.9799769720001376,
+            "max": 0.985571747909,
+            "values": [
+              0.9799769720001376,
+              0.98042063276955,
+              0.985571747909,
+              0.9853018425528061,
+              0.9804639384813286
+            ]
+          }
+        },
+        "balanced_accuracy": {
+          "tcn": {
+            "mean": 0.5000617802556375,
+            "std_sample": 0.0007388858189554884,
+            "std_population": 0.0006608795675180298,
+            "min": 0.4989408697791902,
+            "max": 0.5008069062850573,
+            "values": [
+              0.4989408697791902,
+              0.5008069062850573,
+              0.5003052088762329,
+              0.4997379970219648,
+              0.5005179193157424
+            ]
+          },
+          "lstm": {
+            "mean": 0.4999570975775103,
+            "std_sample": 0.00021768542714163157,
+            "std_population": 0.00019470376511990635,
+            "min": 0.49972281296086524,
+            "max": 0.5001834349668685,
+            "values": [
+              0.49972521404970593,
+              0.5000557936321343,
+              0.49972281296086524,
+              0.5001834349668685,
+              0.5000982322779777
+            ]
+          }
+        }
+      }
+    },
+    "inferential_statistical_tests": {
+      "epoch_wall_clock_time_including_val_overhead_sec": {
+        "mean_difference": -6.693551792126985,
+        "paired_t_statistic": -6.193191257000881,
+        "degrees_of_freedom": 4,
+        "two_tailed_p_value": 0.0034557383823269907,
+        "cohens_d": -2.7696793296622677,
+        "wilcoxon_w_statistic": 0.0,
+        "wilcoxon_p_value": 0.0625,
+        "wilcoxon_note": "For N=5 paired observations with identical sign (W=0), the exact two-sided permutation minimum p-value derivation is p_min = 2 / (2^5) = 2 / 32 = 0.0625. These tests are qualified as exploratory inferential analyses based on five paired folds and do not establish universal statistical generalization.",
+        "exploratory_inferential_qualification": "Exploratory inferential analysis on N=5 paired cross-validation folds. Does not establish universal statistical generalization."
+      },
+      "total_fit_wall_time_sec": {
+        "mean_difference": -2.885140519999999,
+        "paired_t_statistic": -0.050683841484237595,
+        "degrees_of_freedom": 4,
+        "two_tailed_p_value": 0.9620074488150601,
+        "cohens_d": -0.02266650298391582,
+        "wilcoxon_w_statistic": 7.0,
+        "wilcoxon_p_value": 1.0,
+        "wilcoxon_note": "For N=5 paired observations with identical sign (W=0), the exact two-sided permutation minimum p-value derivation is p_min = 2 / (2^5) = 2 / 32 = 0.0625. These tests are qualified as exploratory inferential analyses based on five paired folds and do not establish universal statistical generalization.",
+        "exploratory_inferential_qualification": "Exploratory inferential analysis on N=5 paired cross-validation folds. Does not establish universal statistical generalization."
+      },
+      "time_to_best_checkpoint_sec": {
+        "mean_difference": 30.111912460000003,
+        "paired_t_statistic": 0.47941676788970666,
+        "degrees_of_freedom": 4,
+        "two_tailed_p_value": 0.6566759982953088,
+        "cohens_d": 0.2144016965109245,
+        "wilcoxon_w_statistic": 5.0,
+        "wilcoxon_p_value": 0.625,
+        "wilcoxon_note": "For N=5 paired observations with identical sign (W=0), the exact two-sided permutation minimum p-value derivation is p_min = 2 / (2^5) = 2 / 32 = 0.0625. These tests are qualified as exploratory inferential analyses based on five paired folds and do not establish universal statistical generalization.",
+        "exploratory_inferential_qualification": "Exploratory inferential analysis on N=5 paired cross-validation folds. Does not establish universal statistical generalization."
+      },
+      "inference_latency_batch_1_ms": {
+        "mean_difference": -0.3129403999999999,
+        "paired_t_statistic": -12.044144028317117,
+        "degrees_of_freedom": 4,
+        "two_tailed_p_value": 0.0002724880326956655,
+        "cohens_d": -5.386304955623045,
+        "wilcoxon_w_statistic": 0.0,
+        "wilcoxon_p_value": 0.0625,
+        "wilcoxon_note": "For N=5 paired observations with identical sign (W=0), the exact two-sided permutation minimum p-value derivation is p_min = 2 / (2^5) = 2 / 32 = 0.0625. These tests are qualified as exploratory inferential analyses based on five paired folds and do not establish universal statistical generalization.",
+        "exploratory_inferential_qualification": "Exploratory inferential analysis on N=5 paired cross-validation folds. Does not establish universal statistical generalization."
+      },
+      "inference_latency_batch_16_ms": {
+        "mean_difference": -0.9582908,
+        "paired_t_statistic": -26.58690267384423,
+        "degrees_of_freedom": 4,
+        "two_tailed_p_value": 1.1895846600250574e-05,
+        "cohens_d": -11.890024337977323,
+        "wilcoxon_w_statistic": 0.0,
+        "wilcoxon_p_value": 0.0625,
+        "wilcoxon_note": "For N=5 paired observations with identical sign (W=0), the exact two-sided permutation minimum p-value derivation is p_min = 2 / (2^5) = 2 / 32 = 0.0625. These tests are qualified as exploratory inferential analyses based on five paired folds and do not establish universal statistical generalization.",
+        "exploratory_inferential_qualification": "Exploratory inferential analysis on N=5 paired cross-validation folds. Does not establish universal statistical generalization."
+      },
+      "inference_latency_batch_64_ms": {
+        "mean_difference": -3.0362775999999996,
+        "paired_t_statistic": -7.845459868432445,
+        "degrees_of_freedom": 4,
+        "two_tailed_p_value": 0.0014257526202115576,
+        "cohens_d": -3.5085963161123,
+        "wilcoxon_w_statistic": 0.0,
+        "wilcoxon_p_value": 0.0625,
+        "wilcoxon_note": "For N=5 paired observations with identical sign (W=0), the exact two-sided permutation minimum p-value derivation is p_min = 2 / (2^5) = 2 / 32 = 0.0625. These tests are qualified as exploratory inferential analyses based on five paired folds and do not establish universal statistical generalization.",
+        "exploratory_inferential_qualification": "Exploratory inferential analysis on N=5 paired cross-validation folds. Does not establish universal statistical generalization."
+      }
+    }
+  },
+  "correction_log": [
+    {
+      "id": "CORR-01",
+      "section": "Section 7, Question 9 (Fold Consistency)",
+      "severity": "CRITICAL / DISCREPANCY",
+      "description": "Contradictory per-fold epoch wall-clock times in Question 9 prose compared to Section 5 table and raw JSON.",
+      "original_text": "Fold 1: 18.71s vs 26.68s; Fold 2: 20.06s vs 28.53s; Fold 3: 22.46s vs 30.26s; Fold 4: 20.27s vs 26.10s; Fold 5: 23.44s vs 26.84s",
+      "corrected_text": "Fold 1: 18.71s vs 28.47s; Fold 2: 21.73s vs 27.72s; Fold 3: 21.07s vs 29.27s; Fold 4: 20.00s vs 26.10s; Fold 5: 23.44s vs 26.84s",
+      "resolution": "Reconciled prose to match the numerical source of truth from JSON and Section 5 table exactly. Cause was a template string typographical error during markdown assembly."
+    },
+    {
+      "id": "CORR-02",
+      "section": "Sections 1, 4, 7 (Standard Deviation Reporting)",
+      "severity": "STATISTICAL CLARITY",
+      "description": "Original report reported population standard deviation (ddof=0) without labeling. Standard reporting for N=5 folds requires specifying sample standard deviation (ddof=1) or explicitly defining ddof=0.",
+      "original_text": "Mean epoch wall-clock time: 20.99 \u00b1 1.60 s (TCN) vs 27.68 \u00b1 1.13 s (LSTM); Total fit: 162.70 \u00b1 82.55 s (TCN) vs 165.58 \u00b1 61.95 s (LSTM)",
+      "corrected_text": "Mean epoch wall-clock time: 20.99 s [s=1.79 s, \u03c3=1.60 s] (TCN) vs 27.68 s [s=1.26 s, \u03c3=1.13 s] (LSTM); Total fit: 162.70 s [s=92.30 s, \u03c3=82.55 s] (TCN) vs 165.58 s [s=69.26 s, \u03c3=61.95 s] (LSTM)",
+      "resolution": "Reported both sample standard deviation (s, N-1 divisor) and population standard deviation (\u03c3, N divisor) with clear methodological notation."
+    },
+    {
+      "id": "CORR-03",
+      "section": "Sections 1, 7 (Colloquial 'Significance' Claims)",
+      "severity": "STATISTICAL RIGOR",
+      "description": "Colloquial use of 'significant' / 'significantly' in prose without formal inferential test context.",
+      "original_text": "'significant execution speed advantage per epoch', 'significantly higher steady-state sequence serving throughput', 'significantly lower per-epoch wall-clock time'",
+      "corrected_text": "'substantial and consistent execution speed advantage per epoch (paired t(4)=-6.19, p=0.0035, Cohen\\'s d=-2.77)', 'substantially higher steady-state sequence serving throughput (paired t(4)>7.8, p<0.0015 across batch sizes)', 'consistently lower per-epoch wall-clock time across all 5 folds'",
+      "resolution": "Replaced informal significance adjectives with precise descriptive effect size language, backed by formal paired t-test and Wilcoxon signed-rank test statistics."
+    },
+    {
+      "id": "CORR-04",
+      "section": "Section 6 (Detection Performance / PR-AUC Base Rate Caveat)",
+      "severity": "INTERPRETIVE ACCURACY",
+      "description": "High PR-AUC (~0.9817 TCN, ~0.9815 LSTM) was reported without explicit warning that this is purely an artifact of the 98.13% anomaly base rate in the locked evaluation partition.",
+      "original_text": "Briefly noted near-chance detection but did not contextualize PR-AUC baseline.",
+      "corrected_text": "Explicitly added PR-AUC base-rate disclosure: PR-AUC baseline for a random classifier on this partition is exactly equal to positive class prevalence (247,416 / 252,136 = 0.9813). An empirical PR-AUC of 0.9817 indicates zero meaningful discrimination above chance, as corroborated by near-chance ROC-AUC (0.5016) and very low normal-class F1 (0.0104 - 0.0208).",
+      "resolution": "Added rigorous contextualization preventing any misinterpretation of high PR-AUC as effective anomaly detection."
+    },
+    {
+      "id": "CORR-05",
+      "section": "Sections 4, 5 (Throughput Derivation Methodology)",
+      "severity": "METHODOLOGICAL CLARITY",
+      "description": "Throughput derivation formula was not explicitly stated in the report text.",
+      "original_text": "Throughput values listed as scalar rates.",
+      "corrected_text": "Explicitly defined derivation: At fold level, Throughput_i = B / (latency_ms_i / 1000). At aggregate level, reported value is the arithmetic mean across folds (Mean_TP = 1/5 sum Throughput_i). For reference, harmonic throughput derived from mean latency (B / (Mean_Lat / 1000)) is also provided (B=1: 1,187.4 vs 1,192.5 seq/s; B=16: 7,218.2 vs 7,256.0 seq/s; B=64: 13,737.4 vs 14,006.5 seq/s).",
+      "resolution": "Fully documented the derivation mathematics, distinguishing primary measured values (latency) from secondary derived values (throughput)."
+    }
+  ],
+  "protocol_compliance_matrix": [
+    {
+      "item": "Fold Count",
+      "protocol_spec": "5 Development Folds",
+      "artifact_evidence": "5 Folds in JSON & 5 Checkpoints",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Split Disjointness",
+      "protocol_spec": "0 shared runs between splits",
+      "artifact_evidence": "Verified in split table & training script logic",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Sequence Horizon",
+      "protocol_spec": "L = 32 events",
+      "artifact_evidence": "Input shape (B, 32, 7) verified in checkpoints & JSON",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Feature Dimension",
+      "protocol_spec": "D = 7 (Option B pruned)",
+      "artifact_evidence": "First layer weights input dim = 7 in all checkpoints",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Parameter Parity",
+      "protocol_spec": "TCN=141,373, LSTM=141,348 (<0.5% limit)",
+      "artifact_evidence": "Exact count verified directly from all 10 saved .keras files",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Deterministic Training Undersampling",
+      "protocol_spec": "1:1 normal/anomaly matching, seed=42+fold",
+      "artifact_evidence": "Training sizes: 28,196 to 28,228 in JSON matching protocol",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Validation Set Scale",
+      "protocol_spec": "Natural distribution (~200k/fold)",
+      "artifact_evidence": "Val sizes: 195k - 221k sequences in JSON",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Locked Evaluation Partition",
+      "protocol_spec": "22 runs, 252,136 seqs, evaluated exactly once",
+      "artifact_evidence": "Confusion matrix sum = 252,136 (4,720 norm, 247,416 ano)",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Threshold Selection Rule",
+      "protocol_spec": "Validation Macro-F1 maximization with tie-breaker",
+      "artifact_evidence": "Thresholds selected: 0.3879 - 0.5162, verified in code",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Timing Instrumentation",
+      "protocol_spec": "time.perf_counter_ns() monotonic high-res clock",
+      "artifact_evidence": "Monotonic nanosecond timings recorded in callback",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Inference Profiling Configurations",
+      "protocol_spec": "B in {1, 16, 64}, 10 warmup, 100 timed",
+      "artifact_evidence": "All 3 batch configurations profiled across all 5 folds",
+      "verified_status": "VERIFIED"
+    },
+    {
+      "item": "Environment Gate",
+      "protocol_spec": "Windows 10, i9-class 16C/24T, 15.67GB RAM, Python 3.9, TF 2.20, oneDNN",
+      "artifact_evidence": "Logged in JSON metadata; re-verified in live audit environment",
+      "verified_status": "VERIFIED"
+    }
+  ],
+  "unresolved_discrepancies": [],
+  "audit_summary": {
+    "verdict": "PASS WITH CORRECTIONS",
+    "models_audited": 10,
+    "checkpoints_verified": 10,
+    "parameter_parity_verified": true,
+    "timing_monotonicity_verified": true,
+    "detection_math_verified": true,
+    "critical_discrepancies_resolved": 1,
+    "clarifications_and_rigor_improvements": 4
+  },
+  "task3b_addendum": {
+    "task": "TASK 3B \u2014 FINAL SCIENTIFIC WORDING AND STATISTICAL CORRECTION",
+    "timestamp": "2026-10-14 08:35:00 UTC",
+    "auditor": "Antigravity Autonomous Research & Verification Agent",
+    "applied_corrections": [
+      {
+        "item": 1,
+        "description": "Corrected exact two-sided Wilcoxon minimum p-value derivation for N=5: p_min = 2 / 2^5 = 0.0625.",
+        "status": "APPLIED"
+      },
+      {
+        "item": 2,
+        "description": "Qualified paired t-tests and Wilcoxon tests as exploratory inferential analyses based on only five paired folds.",
+        "status": "APPLIED"
+      },
+      {
+        "item": 3,
+        "description": "Replaced claims that near-identical detection performance 'proves computational fairness'. Clarified that computational fairness is supported by matched inputs, parameter counts, training protocols, and hardware, while comparable detection results are descriptive.",
+        "status": "APPLIED"
+      },
+      {
+        "item": 4,
+        "description": "Distinguished verification documented by this internal agent audit from independently reproduced external verification.",
+        "status": "APPLIED"
+      },
+      {
+        "item": 5,
+        "description": "Preserved all measured and derived benchmark results without numerical alteration.",
+        "status": "APPLIED"
+      }
+    ],
+    "final_status": "READY FOR FINAL RESEARCH SYNTHESIS"
+  },
+  "task3c_addendum": {
+    "task": "TASK 3C \u2014 FINAL DETECTION-INTERPRETATION CORRECTION",
+    "timestamp": "2026-10-14 08:45:00 UTC",
+    "correction_applied": "The TCN and LSTM produced nearly identical aggregate detection metrics, but both exhibited very poor normal-class discrimination. For example, in Fold 1 the TCN correctly classified only 38 of 4,720 normal sequences at its selected threshold. The high anomaly prevalence and near-chance ROC-AUC mean that the high PR-AUC and aggregate F1 scores must not be interpreted as successful anomaly detection. These results indicate that the selected structural URL representation has limited discriminatory value. Detection similarity is descriptive and does not independently prove computational fairness.",
+    "status": "APPLIED"
+  }
+}

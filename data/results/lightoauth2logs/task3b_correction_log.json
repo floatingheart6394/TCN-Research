@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "task": "TASK 3B \u2014 FINAL SCIENTIFIC WORDING AND STATISTICAL CORRECTION",
+    "study_title": "Computational Efficiency Comparison of Temporal Convolutional Networks (TCN) and 2-Layer LSTM for Anomaly Detection",
+    "workload": "LightOAuth2Logs (LO2v2)",
+    "timestamp": "2026-10-14 08:35:00 UTC",
+    "auditor": "Antigravity Autonomous Research & Verification Agent",
+    "final_status": "READY FOR FINAL RESEARCH SYNTHESIS"
+  },
+  "corrections_applied": [
+    {
+      "item_id": "TASK3B-01",
+      "topic": "Exact Wilcoxon Minimum p-value Derivation for N=5",
+      "original_formulation": "p_min = (1/2)^4 = 0.0625",
+      "corrected_formulation": "p_min = 2 / (2^5) = 2 / 32 = 0.0625",
+      "mathematical_rationale": "In a two-sided signed-rank test on N=5 paired observations, there are 2^5 = 32 equally likely sign assignments under the null hypothesis. The two extreme permutations (all signs negative or all signs positive) correspond to 2 out of 32 outcomes, yielding exact two-sided p_min = 2 / 32 = 0.0625. Preserved the reported p-value.",
+      "affected_files": [
+        "data/results/lightoauth2logs/task3a_benchmark_audit.md",
+        "data/results/lightoauth2logs/task3a_benchmark_audit.json",
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_final.md",
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_corrected.md"
+      ]
+    },
+    {
+      "item_id": "TASK3B-02",
+      "topic": "Qualification of Inferential Tests as Exploratory (N=5 Folds)",
+      "original_formulation": "Reported paired t-tests and Wilcoxon tests without explicitly framing their exploratory scope on small cross-validation sample size.",
+      "corrected_formulation": "Explicitly qualified paired t-tests and Wilcoxon signed-rank tests as exploratory inferential analyses based on only five paired folds (N=5). Documented that while they characterize fold-to-fold consistency under the benchmark conditions, N=5 has bounded statistical power and does not establish universal statistical generalization.",
+      "mathematical_rationale": "Cross-validation folds share training data across iterations and violate strict independent-sampling assumptions; inferential tests on CV folds must be framed as exploratory descriptive indicators of fold consistency.",
+      "affected_files": [
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_final.md",
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_corrected.md",
+        "data/results/lightoauth2logs/task3a_benchmark_audit.md",
+        "data/results/lightoauth2logs/task3a_benchmark_audit.json"
+      ]
+    },
+    {
+      "item_id": "TASK3B-03",
+      "topic": "Replaced Claims that Detection Performance 'Proves Computational Fairness'",
+      "original_formulation": "'Both TCN and LSTM are equivalently affected, proving computational fairness.' / 'Neither model displayed a detection advantage, preserving fairness.'",
+      "corrected_formulation": "The TCN and LSTM produced nearly identical aggregate detection metrics, but both exhibited very poor normal-class discrimination. For example, in Fold 1 the TCN correctly classified only 38 of 4,720 normal sequences at its selected threshold. The high anomaly prevalence and near-chance ROC-AUC mean that the high PR-AUC and aggregate F1 scores must not be interpreted as successful anomaly detection. These results indicate that the selected structural URL representation has limited discriminatory value. Detection similarity is descriptive and does not independently prove computational fairness.",
+      "mathematical_rationale": "Experimental fairness is an experimental control property established by input, architectural, optimization, and hardware parity, not an empirical consequence of task performance.",
+      "affected_files": [
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_final.md",
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_corrected.md",
+        "data/results/lightoauth2logs/task3a_benchmark_audit.md"
+      ],
+      "task3c_note": "Updated per Task 3C to eliminate degenerate-prediction claims and document Fold 1 normal-class specificity."
+    },
+    {
+      "item_id": "TASK3B-04",
+      "topic": "Delineation of Internal Agent Audit from Independent Reproduction",
+      "original_formulation": "Phrased audit verification in broad terms that could be confused with external multi-party reproduction.",
+      "corrected_formulation": "Clearly distinguished verification documented by this internal agent forensic audit (direct inspection of local serialized checkpoints, parameter counts, parquet split metadata, and nanosecond clock arrays) from external independently reproduced verification across separate hardware or third-party labs.",
+      "mathematical_rationale": "Preserves strict factual accuracy regarding the provenance and boundary of the audit.",
+      "affected_files": [
+        "data/results/lightoauth2logs/task3a_benchmark_audit.md",
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_final.md",
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_corrected.md"
+      ]
+    },
+    {
+      "item_id": "TASK3B-05",
+      "topic": "Preservation of All Numerical Measurements and Derived Rates",
+      "original_formulation": "Verified all raw measurements and derived metrics.",
+      "corrected_formulation": "Preserved 100% of measured values (fit times, epoch durations, inference latencies, peak RSS, parameter counts) and derived rates (throughputs, ratios, percentage deltas) without alteration.",
+      "mathematical_rationale": "Zero demonstrable arithmetic errors were found in raw JSON measurements; numerical integrity is fully intact.",
+      "affected_files": [
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results.json",
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_final.md",
+        "data/results/lightoauth2logs/task3_lo2_benchmark_results_corrected.md"
+      ]
+    }
+  ],
+  "final_verdict": "READY FOR FINAL RESEARCH SYNTHESIS",
+  "task3c_amendment": {
+    "task": "TASK 3C \u2014 FINAL DETECTION-INTERPRETATION CORRECTION",
+    "timestamp": "2026-10-14 08:45:00 UTC",
+    "locked_interpretation": "The TCN and LSTM produced nearly identical aggregate detection metrics, but both exhibited very poor normal-class discrimination. For example, in Fold 1 the TCN correctly classified only 38 of 4,720 normal sequences at its selected threshold. The high anomaly prevalence and near-chance ROC-AUC mean that the high PR-AUC and aggregate F1 scores must not be interpreted as successful anomaly detection. These results indicate that the selected structural URL representation has limited discriminatory value. Detection similarity is descriptive and does not independently prove computational fairness.",
+    "models_retrained": false,
+    "inference_rerun": false,
+    "raw_measurements_altered": false,
+    "thresholds_changed": false,
+    "checkpoints_modified": false,
+    "locked_protocol_changed": false,
+    "status": "READY FOR FINAL RESEARCH SYNTHESIS"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "model": "Causal TCN - overlapping sequences",
+  "sequence_length": 32,
+  "stride": 8,
+  "features": [
+    "delta_prev",
+    "past_event_count",
+    "past_time_span",
+    "past_error_density",
+    "past_exception_density",
+    "past_validation_density",
+    "past_error_count",
+    "past_exception_count",
+    "past_validation_count",
+    "error_flag",
+    "exception_flag",
+    "authentication_failure",
+    "validation_flag",
+    "prev_error_flag",
+    "prev_exception_flag",
+    "prev_validation_flag",
+    "api_changed_prev",
+    "handler_changed_prev",
+    "exception_transition_prev",
+    "error_transition_prev",
+    "status_error_transition",
+    "current_error_after_clean",
+    "current_exception_after_clean",
+    "current_validation_after_error"
+  ],
+  "train_sequences_original": 218860,
+  "train_sequences_balanced": 10962,
+  "test_sequences": 148343,
+  "train_normal": 5481,
+  "train_anomaly": 5481,
+  "test_normal": 2447,
+  "test_anomaly": 145896,
+  "roc_auc": 0.5447778659066423,
+  "pr_auc": 0.9865123678778347,
+  "balanced_accuracy": 0.5344397473070539,
+  "macro_f1": 0.2378661528161719,
+  "normal_f1": 0.03529390161044494,
+  "anomaly_f1": 0.4404384040218989,
+  "confusion_matrix": [
+    [
+      1922,
+      525
+    ],
+    [
+      104545,
+      41351
+    ]
+  ],
+  "probability_min": 0.3207882344722748,
+  "probability_max": 0.9862449169158936,
+  "probability_mean": 0.5028126239776611,
+  "probability_std": 0.03144993260502815,
+  "model_parameters": 34113
+}

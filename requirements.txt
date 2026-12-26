@@ -1,0 +1,39 @@
+# ==============================================================================
+# Light-OAuth2-Logs: Project Dependencies
+# ==============================================================================
+# ENVIRONMENT NOTICE & PYTHON COMPATIBILITY:
+# - Target / Recommended Python Environment: Python 3.11 (or Python 3.9 for locked benchmark)
+#   * Note: The local system has Python 3.11.9 available at:
+#     C:\Users\reshm\AppData\Local\Programs\Python\Python311\python.exe
+# - Python 3.13 Incompatibility:
+#   * TensorFlow 2.20.0, PySpark 3.5.x, and NumPy 2.0.2 binary wheels do NOT support
+#     Python 3.13 on Windows.
+#   * run_task3_lo2_benchmark.py strictly asserts Python 3.9.x, TF 2.20.0, Keras 3.10.0,
+#     and NumPy 2.0.2 at runtime.
+# ==============================================================================
+
+# --- Core Data Processing & Classical ML Diagnostics ---
+numpy==2.0.2
+pandas>=2.0.0,<3.0.0
+scikit-learn>=1.3.0,<1.7.0
+
+# --- Big Data Processing Pipeline & Parquet Storage ---
+# Used in spark_build_lo2_sequences.py, build_lo2_tcn_structured.py, etc.
+# Prerequisite: Java 8/11/17 and Hadoop winutils (C:\hadoop\bin) on Windows.
+pyspark>=3.5.0,<3.6.0
+pyarrow>=14.0.0
+
+# --- Deep Learning (TCN / LSTM) & Locked Benchmark Protocol ---
+# Pinned to exact versions enforced by task2_lo2_benchmark_protocol.json and run_task3_lo2_benchmark.py
+tensorflow==2.20.0
+keras==3.10.0
+psutil>=5.9.0
+
+# --- Statistical Auditing & Scientific Validation ---
+# Used in scratch/build_task3a_audit.py and forensic auditing scripts for paired t-tests
+scipy>=1.11.0
+
+# --- Optional Subsystem: Legacy LogLead Baseline Analysis ---
+# Used in analysis.py (LogLead LO2 baseline anomaly detection)
+polars>=0.20.0
+loglead>=0.3.0

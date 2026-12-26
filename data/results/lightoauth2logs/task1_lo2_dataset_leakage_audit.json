@@ -1,0 +1,338 @@
+{
+  "audit_metadata": {
+    "task": "TASK 1 \u2014 LightOAuth2Logs Dataset & Leakage Audit",
+    "research_objective": "Computational Efficiency Comparison of Temporal Convolutional Networks (TCN) and 2-layer LSTM for Anomaly Detection",
+    "dataset": "LightOAuth2Logs (LO2)",
+    "audit_timestamp": "2026-10-07T16:40:00+05:30",
+    "auditor": "Antigravity Autonomous Engineering Agent",
+    "overall_decision": "CONDITIONAL GO"
+  },
+  "dataset_inventory": {
+    "raw_data": {
+      "description": "Raw execution log directories from LightOAuth2 microservices",
+      "base_path": "d:\\Reshma\\light-oauth2-logs",
+      "pattern": "oauth2_logs_LO2_run_*",
+      "total_run_directories": 115,
+      "complete_runs_54_tests": 112,
+      "incomplete_runs": [
+        {
+          "run_id": "oauth2_logs_LO2_run_1739430001",
+          "test_count": 40
+        },
+        {
+          "run_id": "oauth2_logs_LO2_run_1739710801",
+          "test_count": 17
+        },
+        {
+          "run_id": "oauth2_logs_LO2_run_1740056401",
+          "test_count": 49
+        }
+      ],
+      "tests_per_complete_run": 54,
+      "services_logged_per_test": 7,
+      "log_files_per_test": [
+        "light-oauth2-oauth2-client-1.log",
+        "light-oauth2-oauth2-code-1.log",
+        "light-oauth2-oauth2-key-1.log",
+        "light-oauth2-oauth2-refresh-token-1.log",
+        "light-oauth2-oauth2-service-1.log",
+        "light-oauth2-oauth2-token-1.log",
+        "light-oauth2-oauth2-user-1.log"
+      ]
+    },
+    "primary_derived_artifacts": {
+      "lo2_sequences_L32_spark": {
+        "format": "Apache Parquet (Snappy compressed, Spark partitioned, 194 files)",
+        "row_count": 1289180,
+        "columns": [
+          "run_id",
+          "test_type",
+          "service",
+          "sequence_id",
+          "sequence_paths",
+          "sequence_label"
+        ],
+        "generator_script": "spark_build_lo2_sequences.py"
+      },
+      "lo2_sequences_L32_csv": {
+        "format": "CSV (943.7 MB)",
+        "row_count": 1289180,
+        "columns": [
+          "run_id",
+          "test_type",
+          "service",
+          "label",
+          "sequence_id",
+          "endpoints"
+        ],
+        "generator_script": "build_lo2_sequences.py"
+      },
+      "lo2_tcn_structured": {
+        "format": "Apache Parquet (Snappy compressed, 148 files)",
+        "row_count": 1289180,
+        "columns": [
+          "run_id",
+          "test_type",
+          "service",
+          "sequence_id",
+          "sequence_label",
+          "features"
+        ],
+        "tensor_shape_per_sequence": [
+          32,
+          9
+        ],
+        "generator_script": "build_lo2_tcn_structured.py"
+      },
+      "lo2_cv_split": {
+        "format": "Apache Parquet (Snappy compressed, 1 file)",
+        "row_count": 112,
+        "columns": [
+          "run_id",
+          "split",
+          "fold"
+        ],
+        "generator_script": "create_lo2_cv_split.py"
+      },
+      "lo2_causal_sequences_overlap_npz": {
+        "format": "NumPy NPZ (52.2 MB)",
+        "arrays": {
+          "X_train": [
+            218860,
+            32,
+            24
+          ],
+          "y_train": [
+            218860
+          ],
+          "X_test": [
+            148343,
+            32,
+            24
+          ],
+          "y_test": [
+            148343
+          ],
+          "feature_names": [
+            24
+          ]
+        },
+        "generator_script": "build_lo2_overlapping_causal_sequences.py"
+      }
+    },
+    "checksums_manifests_exist": false
+  },
+  "dataset_hierarchy": {
+    "level_1_dataset": {
+      "name": "LightOAuth2Logs (LO2v2)",
+      "preserved": true,
+      "traceable": true
+    },
+    "level_2_runs": {
+      "name": "Execution run directory (oauth2_logs_LO2_run_*)",
+      "unique_count_processed": 112,
+      "total_raw": 115,
+      "preserved": true,
+      "traceable": true
+    },
+    "level_3_tests": {
+      "name": "OAuth2 Test Scenario directory (54 types: 1 correct + 53 fault scenarios)",
+      "unique_count": 54,
+      "preserved": true,
+      "traceable": true
+    },
+    "level_4_services": {
+      "name": "Microservice (6 in processed API sequences, 7 in raw logs)",
+      "unique_count": 6,
+      "raw_unique_count": 7,
+      "omitted_service": "key (0 API paths)",
+      "preserved": true,
+      "traceable": true
+    },
+    "level_5_log_files": {
+      "name": "Service log file (light-oauth2-oauth2-{service}-1.log)",
+      "preserved": true,
+      "traceable": true
+    },
+    "level_6_events": {
+      "name": "Normalized API requests extracted from ApiNormalisedPath log lines",
+      "preserved": "Aggregated into windows of 32 in primary parquet",
+      "traceable": true
+    },
+    "level_7_sequences": {
+      "name": "Non-overlapping windows of 32 API events",
+      "total_count": 1289180,
+      "preserved": true,
+      "traceable": true
+    }
+  },
+  "sequence_creation": {
+    "sequence_length": 32,
+    "feature_count_structured": 9,
+    "feature_count_causal": 24,
+    "windowing_mechanism": "Non-overlapping fixed windows (stride = 32)",
+    "window_overlap": false,
+    "cross_boundary_windows": false,
+    "leftover_event_policy": "Discarded (< 32 events per group cannot form a complete window)",
+    "padding_used": false,
+    "grouping_granularity": [
+      "run_id",
+      "test_type",
+      "service"
+    ],
+    "labeling_rule": "Binary: label = 0 if test_type == correct else 1 (coarse directory-level ground truth)",
+    "normalization": "No dataset-wide statistical scaling fitted. Structural integer/float counts and hardcoded categorical IDs."
+  },
+  "traceability_audit": {
+    "composite_key": [
+      "run_id",
+      "test_type",
+      "service",
+      "sequence_id"
+    ],
+    "composite_key_duplicates": 0,
+    "is_uniquely_identifiable": true,
+    "temporal_reconstruction": "Exact window in source log is [sequence_id * 32 : (sequence_id + 1) * 32]"
+  },
+  "leakage_matrix": {
+    "same_run_leakage": {
+      "status": "PASS",
+      "scoping": "Under run-level splitting (e.g. lo2_cv_split), exactly 0 runs are shared across splits. (Under naive sequence-level split, this would FAIL)."
+    },
+    "same_test_leakage": {
+      "status": "WARNING",
+      "scoping": "All 54 test scenarios (1 correct + 53 fault types) are executed in all runs. Models learn to detect known fault families across unseen executions, not novel zero-shot fault types."
+    },
+    "same_service_leakage": {
+      "status": "WARNING",
+      "scoping": "All 6 microservices are present in all splits. Microservices are cooperative system nodes. Models evaluate whole-system monitoring across independent runs."
+    },
+    "temporal_overlap": {
+      "status": "PASS",
+      "scoping": "Primary sequences in lo2_sequences_L32_spark use stride 32 with 0 overlapping events. Boundaries are strictly reset per run/test/service."
+    },
+    "duplicate_near_duplicate": {
+      "status": "FAIL/WARNING",
+      "scoping": "503,961 sequences (39.09% of dataset) are identical constant repetitions of /oauth2/token (364,700) or /oauth2/code (139,261), creating severe pattern duplication and conflicting labels between normal and anomaly."
+    },
+    "preprocessing_leakage": {
+      "status": "PASS",
+      "scoping": "No global statistical scalers (StandardScaler, MinMaxScaler) were fitted on the complete dataset before splitting."
+    },
+    "label_leakage": {
+      "status": "WARNING",
+      "scoping": "Directory-level binary labeling assigns label 1 to all events in a fault test directory regardless of whether the event was part of the fault or normal preamble. In addition, features has_invalid_client_id, has_invalid_service_id, has_AAAAAA directly mirror specific test strings."
+    },
+    "source_contamination": {
+      "status": "PASS",
+      "scoping": "112 independent executions provide clean execution-level separation under run-level grouping."
+    }
+  },
+  "recommended_split_unit": {
+    "unit": "run_id",
+    "justification": "Each run represents an independent end-to-end execution of the test suite. It guarantees total separation of execution state, preserves all 6 services and all 54 tests in every split, and allows both normal and anomaly classes in train, validation, and test.",
+    "why_not_sequence": "Sequence splitting mixes overlapping/adjacent temporal states and identical execution logs between train and test (catastrophic leakage).",
+    "why_not_test_type": "test_type == correct is the sole source of normal data (22,356 sequences). Splitting by test_type leaves remaining splits with zero normal instances, breaking binary classification metrics.",
+    "why_not_service": "There are only 6 services, each fulfilling fundamentally different microservice responsibilities. Splitting by service would convert the task into out-of-domain cross-service zero-shot transfer rather than system anomaly detection."
+  },
+  "verified_class_distribution": {
+    "total_sequences": 1289180,
+    "normal_sequences": 22356,
+    "anomalous_sequences": 1266824,
+    "normal_fraction": 0.017341255681906326,
+    "anomalous_fraction": 0.9826587443180937,
+    "anomaly_to_normal_ratio": 56.665951
+  },
+  "lo2_cv_split_breakdown": {
+    "development_fold_1": {
+      "runs": 18,
+      "normal": 3538,
+      "anomalous": 200193,
+      "total": 203731,
+      "normal_fraction": 0.017366
+    },
+    "development_fold_2": {
+      "runs": 18,
+      "normal": 3528,
+      "anomalous": 217409,
+      "total": 220937,
+      "normal_fraction": 0.015968
+    },
+    "development_fold_3": {
+      "runs": 18,
+      "normal": 3522,
+      "anomalous": 210866,
+      "total": 214388,
+      "normal_fraction": 0.016428
+    },
+    "development_fold_4": {
+      "runs": 18,
+      "normal": 3526,
+      "anomalous": 199186,
+      "total": 202712,
+      "normal_fraction": 0.017394
+    },
+    "development_fold_5": {
+      "runs": 18,
+      "normal": 3522,
+      "anomalous": 191754,
+      "total": 195276,
+      "normal_fraction": 0.018036
+    },
+    "final_test_split": {
+      "runs": 22,
+      "normal": 4720,
+      "anomalous": 247416,
+      "total": 252136,
+      "normal_fraction": 0.01872
+    }
+  },
+  "tcn_vs_lstm_suitability": {
+    "sequence_length": 32,
+    "tensor_shape": [
+      32,
+      9
+    ],
+    "parameter_parity": "Both TCN and 2-layer LSTM can be configured with matched parameter counts (~100k - 150k params).",
+    "computational_comparison_feasibility": "HIGH (Identical input batches, identical forward/backward passes, timing benchmarks on CPU).",
+    "signal_efficacy_caveat": "CRITICAL: In lo2_tcn_structured, Feature 4 is constant 0.0, Feature 3 is 100% duplicate of Feature 2, and 39% of sequences have identical features across classes. Models achieve ~0.50 ROC-AUC. While computational efficiency timing is valid on tensor dimensions, detection quality requires either incorporating richer event telemetry or explicit scoping as a computational stress test."
+  },
+  "comparison_with_anomod": {
+    "sequence_length": {
+      "anomod": "Fixed windows (L ~ 32)",
+      "lo2": "Fixed windows (L = 32)",
+      "comparison": "Matched sequence horizons"
+    },
+    "features": {
+      "anomod": "Multi-metric telemetry / performance counters",
+      "lo2": "Categorical API endpoints and structural flags (D=9)",
+      "comparison": "Different domain representations"
+    },
+    "class_balance": {
+      "anomod": "Conventional anomaly detection (Normal majority, Anomalies rare ~1-10%)",
+      "lo2": "Inverted distribution (Normal 1.73%, Anomalies 98.27%)",
+      "comparison": "Inverted balance requires controlled undersampling or class weighting in LO2"
+    },
+    "scale": {
+      "anomod": "Tens of thousands of sequences",
+      "lo2": "1,289,180 sequences (or ~28k-37k balanced subsets)",
+      "comparison": "LO2 is an order of magnitude larger uncompressed, but matched when subsampled for training"
+    },
+    "source_independence": {
+      "anomod": "Workload/execution splits",
+      "lo2": "112 independent run executions",
+      "comparison": "Both support strict source-level grouping"
+    }
+  },
+  "decision": {
+    "verdict": "CONDITIONAL GO",
+    "conditions_to_resolve_before_experiment": [
+      "1. Dead/Redundant Features: Drop Feature 4 (constant 0.0 has_uuid) and Feature 3 (duplicate component_count).",
+      "2. Feature Representation: Decide whether to run the computational benchmark on structured API sequences (pure computational workload) or re-extract rich telemetry (HTTP status codes, errors, exceptions) across all 112 runs for valid anomaly discrimination.",
+      "3. Class Inversion Handling: Formalize controlled training undersampling (e.g. 1:1 normal-to-anomaly ratio in training, full testing) or focal loss.",
+      "4. Split Locking: Officially adopt run_id grouping with the existing 112-run 5-fold CV + final test split in lo2_cv_split.",
+      "5. Evaluation Metric Alignment: Since anomalies dominate, prioritize Balanced Accuracy, PR-AUC, and per-class F1 alongside latency/throughput metrics."
+    ]
+  },
+  "next_recommended_task": "TASK 2 \u2014 LO2 Leakage-Safe Split and Protocol Design (no model training)"
+}

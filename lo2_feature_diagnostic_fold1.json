@@ -1,0 +1,38 @@
+{
+  "fold": 1,
+  "model": "RandomForest",
+  "train_normal": 18818,
+  "train_anomaly": 18999,
+  "validation_normal": 3538,
+  "validation_anomaly": 200193,
+  "accuracy": 0.3885024861214052,
+  "balanced_accuracy": 0.5128174192062941,
+  "precision": 0.9837743768234631,
+  "recall": 0.3840294116177888,
+  "f1": 0.552415921477612,
+  "normal_f1": 0.03516081814731918,
+  "anomaly_f1": 0.552415921477612,
+  "roc_auc": 0.5162084812011694,
+  "pr_auc": 0.984053558123955,
+  "confusion_matrix": [
+    [
+      2270,
+      1268
+    ],
+    [
+      123313,
+      76880
+    ]
+  ],
+  "feature_importance": {
+    "api_id": 0.01342658126857464,
+    "service_id": 0.0003149057617485207,
+    "path_depth": 0.0063253643416105575,
+    "component_count": 0.006329215501718766,
+    "has_uuid": 0.0,
+    "has_none": 0.002873066675212055,
+    "has_invalid_client_id": 0.00032881944731003265,
+    "has_invalid_service_id": 0.00019823283825934606,
+    "has_AAAAAA": 0.001453814165566082
+  }
+}

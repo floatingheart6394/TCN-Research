@@ -1,0 +1,99 @@
+# ==============================================================================
+# Light-OAuth2-Logs: .gitignore
+# ==============================================================================
+# Strategy:
+# - Track: all Python source code, docs, requirements.txt, small result CSVs,
+#   JSON results, markdown audit reports, lo2_cv_split/, and compact artifacts.
+# - Exclude: virtual environments, caches, IDE/OS files, crash dumps, secrets,
+#   raw 15.2 GB log runs, and large (>50 MB) generated CSV/NPZ datasets.
+# ==============================================================================
+
+# --- Virtual Environments ---
+.venv/
+.venv311/
+.venv39/
+venv/
+env/
+ENV/
+
+# --- Python Bytecode & Packaging ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Jupyter / IDE / Editor Files ---
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS-Specific Files ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Environment Variables & Potential Secrets (Safety Net) ---
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# --- Spark / Hadoop / JVM Temporary & Crash Files ---
+hs_err_pid*.log
+replay_pid*.log
+derby.log
+metastore_db/
+spark-warehouse/
+*.crc
+
+# --- Raw LO2v2 Microservice Logs (~15.23 GB across 115 run directories) ---
+# Distribute via external storage (Zenodo / Google Drive / OneDrive / institutional share)
+oauth2_logs_LO2_run_*/
+
+# --- Large Generated CSV Datasets (>100 MB each; ~11.35 GB total) ---
+# Regenerate locally from raw logs or share via external storage / Git LFS
+lo2_api_events.csv
+lo2_rich_causal.csv
+lo2_temporal_interactions.csv
+lo2_causal_interactions.csv
+lo2_causal_final.csv
+lo2_sequences_L32.csv
+lo2_rich_events_sample.csv
+lo2_interactions_sample.csv
+lo2_structured_sample.csv
+lo2_rf_temporal_predictions.csv
+lo2_rf_causal_predictions.csv
+
+# --- Large Borderline Binary Archive (49.74 MiB / 52.16 MB decimal) ---
+# Exceeds 50 MB warning threshold; share via Git LFS or external storage
+lo2_causal_sequences_overlap.npz
+
+# --- Temporary / Empty Spark Output Directories ---
+lo2_sequences_L32_spark_test/
+lo2_tcn_fold_cache/
+
+# --- Captured Console Output Logs (Root) ---
+extraction_output.txt
+lo2_diagnostic_output.txt
+rf_temporal_output.txt
+temporal_build_output.txt
+
+# --- Optional: Uncomment below if you prefer NOT to track compact Parquet/Keras artifacts in Git ---
+# lo2_sequences_L32_spark/
+# lo2_tcn_structured/
+# *.keras
+# *.npy

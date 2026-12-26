@@ -1,0 +1,40 @@
+[
+  {
+    "threshold": 0.05,
+    "accuracy": 0.9826339634125391,
+    "precision": 0.9826339634125391,
+    "recall": 1.0,
+    "f1": 0.9912409265109278,
+    "macro_f1": 0.4956204632554639,
+    "balanced_accuracy": 0.5,
+    "roc_auc": 0.5010922578705331,
+    "pr_auc": 0.9827136817394475,
+    "normal_precision": 0.0,
+    "normal_recall": 0.0,
+    "normal_f1": 0.0,
+    "anomaly_precision": 0.9826339634125391,
+    "anomaly_recall": 1.0,
+    "anomaly_f1": 0.9912409265109278,
+    "confusion_matrix": [
+      [
+        0,
+        3538
+      ],
+      [
+        0,
+        200193
+      ]
+    ],
+    "fold": 1,
+    "loss_type": "csl",
+    "csl_strength": 0.25,
+    "train_sequences": 833313,
+    "validation_sequences": 203731,
+    "train_normal": 14098,
+    "train_anomalous": 819215,
+    "val_normal": 3538,
+    "val_anomalous": 200193,
+    "normal_weight": 8.138574620513548,
+    "anomaly_weight": 0.8771511446933955
+  }
+]

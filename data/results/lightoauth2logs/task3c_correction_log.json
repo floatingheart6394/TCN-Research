@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "task": "TASK 3C \u2014 FINAL DETECTION-INTERPRETATION CORRECTION",
+    "study_title": "Computational Efficiency Comparison of Temporal Convolutional Networks (TCN) and 2-Layer LSTM for Anomaly Detection",
+    "workload": "LightOAuth2Logs (LO2v2)",
+    "timestamp": "2026-10-14 08:45:00 UTC",
+    "auditor": "Antigravity Autonomous Research & Verification Agent",
+    "final_status": "READY FOR FINAL RESEARCH SYNTHESIS"
+  },
+  "locked_interpretation": "The TCN and LSTM produced nearly identical aggregate detection metrics, but both exhibited very poor normal-class discrimination. For example, in Fold 1 the TCN correctly classified only 38 of 4,720 normal sequences at its selected threshold. The high anomaly prevalence and near-chance ROC-AUC mean that the high PR-AUC and aggregate F1 scores must not be interpreted as successful anomaly detection. These results indicate that the selected structural URL representation has limited discriminatory value. Detection similarity is descriptive and does not independently prove computational fairness.",
+  "verification": {
+    "models_retrained": false,
+    "inference_rerun": false,
+    "raw_measurements_altered": false,
+    "thresholds_changed": false,
+    "checkpoints_modified": false,
+    "locked_protocol_changed": false,
+    "historical_artifacts_preserved": true
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "protocol_metadata": {
+    "task": "TASK 2A \u2014 AMENDED & RE-LOCKED LO2 BENCHMARK PROTOCOL",
+    "study_title": "Computational Efficiency Comparison of Temporal Convolutional Networks (TCN) and 2-Layer LSTM for Anomaly Detection",
+    "workload": "LightOAuth2Logs (LO2v2)",
+    "protocol_version": "2.0-amended-locked",
+    "design_status": "LOCKED PROTOCOL DESIGN \u2014 ZERO MODELS TRAINED",
+    "task3_authorization": "Task 3 authorization: CONDITIONAL GO / pending review of this amended protocol."
+  },
+  "verified_prerequisites": {
+    "complete_runs": 112,
+    "split_artifact": "lo2_cv_split",
+    "development_runs": 90,
+    "development_folds": 5,
+    "runs_per_development_fold": 18,
+    "locked_evaluation_runs": 22,
+    "run_overlap_between_folds": 0,
+    "sequence_length": 32,
+    "primary_stride": 32,
+    "boundary_crossing": false,
+    "raw_feature_count": 9,
+    "redundant_features": {
+      "component_count": "Duplicate of path_depth (Feature 2)",
+      "has_uuid": "Constant 0.0 everywhere (Feature 4)"
+    },
+    "dataset_total_sequences": 1289180,
+    "normal_sequences": 22356,
+    "anomalous_sequences": 1266824,
+    "composite_key": [
+      "run_id",
+      "test_type",
+      "service",
+      "sequence_id"
+    ],
+    "key_collisions": 0
+  },
+  "split_protocol": {
+    "unit_of_independence": "run_id",
+    "split_artifact": "lo2_cv_split",
+    "development_folds": {
+      "fold_1": {
+        "val_runs": 18,
+        "train_runs": 72,
+        "val_normal": 3538,
+        "val_anomaly": 200193,
+        "train_normal": 14098,
+        "train_anomaly": 819215
+      },
+      "fold_2": {
+        "val_runs": 18,
+        "train_runs": 72,
+        "val_normal": 3528,
+        "val_anomaly": 217409,
+        "train_normal": 14108,
+        "train_anomaly": 801999
+      },
+      "fold_3": {
+        "val_runs": 18,
+        "train_runs": 72,
+        "val_normal": 3522,
+        "val_anomaly": 210866,
+        "train_normal": 14114,
+        "train_anomaly": 808542
+      },
+      "fold_4": {
+        "val_runs": 18,
+        "train_runs": 72,
+        "val_normal": 3526,
+        "val_anomaly": 199186,
+        "train_normal": 14110,
+        "train_anomaly": 820222
+      },
+      "fold_5": {
+        "val_runs": 18,
+        "train_runs": 72,
+        "val_normal": 3522,
+        "val_anomaly": 191754,
+        "train_normal": 14114,
+        "train_anomaly": 827654
+      }
+    },
+    "locked_evaluation_partition": {
+      "name": "Locked Comparative Evaluation Partition",
+      "runs": 22,
+      "normal_sequences": 4720,
+      "anomalous_sequences": 247416,
+      "total_sequences": 252136,
+      "evaluation_wording": "For each fold, the trained TCN model and trained LSTM model are each evaluated exactly once on the common locked evaluation partition. The locked evaluation data are not used for model selection, threshold selection, early stopping, or any other tuning."
+    }
+  },
+  "feature_representation": {
+    "selected_option": "OPTION B (Pruned Operational Features)",
+    "input_dimension": 7,
+    "sequence_length": 32,
+    "tensor_shape": [
+      32,
+      7
+    ],
+    "feature_ordering": [
+      {
+        "index": 0,
+        "name": "api_id",
+        "type": "categorical_mapped",
+        "range": [
+          0,
+          22
+        ]
+      },
+      {
+        "index": 1,
+        "name": "service_id",
+        "type": "categorical_mapped",
+        "range": [
+          0,
+          5
+        ]
+      },
+      {
+        "index": 2,
+        "name": "path_depth",
+        "type": "integer_count",
+        "range": [
+          2,
+          3
+        ]
+      },
+      {
+        "index": 3,
+        "name": "has_none",
+        "type": "binary_indicator",
+        "range": [
+          0,
+          1
+        ]
+      },
+      {
+        "index": 4,
+        "name": "has_invalid_client_id",
+        "type": "binary_indicator",
+        "range": [
+          0,
+          1
+        ]
+      },
+      {
+        "index": 5,
+        "name": "has_invalid_service_id",
+        "type": "binary_indicator",
+        "range": [
+          0,
+          1
+        ]
+      },
+      {
+        "index": 6,
+        "name": "has_AAAAAA",
+        "type": "binary_indicator",
+        "range": [
+          0,
+          1
+        ]
+      }
+    ],
+    "excluded_features": [
+      "component_count (duplicate)",
+      "has_uuid (constant zero)"
+    ]
+  },
+  "training_sampling_protocol": {
+    "strategy": "Controlled 1:1 Training Undersampling",
+    "normal_sequence_policy": "100% retained (all available normal sequences in 72 training runs)",
+    "anomaly_sequence_policy": "Uniform deterministic sampling without replacement matching normal count",
+    "training_set_size_per_fold": {
+      "fold_1": {
+        "normal": 14098,
+        "anomaly": 14098,
+        "total": 28196
+      },
+      "fold_2": {
+        "normal": 14108,
+        "anomaly": 14108,
+        "total": 28216
+      },
+      "fold_3": {
+        "normal": 14114,
+        "anomaly": 14114,
+        "total": 28228
+      },
+      "fold_4": {
+        "normal": 14110,
+        "anomaly": 14110,
+        "total": 28220
+      },
+      "fold_5": {
+        "normal": 14114,
+        "anomaly": 14114,
+        "total": 28228
+      }
+    },
+    "master_seed": 42,
+    "sampling_schedule": "Performed once per fold prior to training; identical tensor materialized for TCN and LSTM",
+    "validation_sampling": "NONE (natural distribution, ~200k sequences)",
+    "locked_evaluation_sampling": "NONE (natural distribution, 252,136 sequences)"
+  },
+  "validation_protocol": {
+    "distribution": "Natural fold distribution (no balancing/undersampling)",
+    "batch_size": 1024,
+    "monitored_metric": "val_loss",
+    "threshold_selection_rule": "Select the threshold that maximizes validation macro-F1, where macro-F1 is the unweighted mean of normal-class F1 and anomaly-class F1. Evaluate thresholds using a deterministic candidate set derived from the validation predictions. If multiple thresholds produce the same maximum macro-F1, select the threshold closest to 0.50. If still tied, select the smallest threshold."
+  },
+  "matched_architectures": {
+    "tcn_specification": {
+      "architecture_type": "Temporal Convolutional Network (TCN)",
+      "input_dimension": 7,
+      "sequence_length": 32,
+      "input_projection": "Conv1D(filters=68, kernel_size=1, activation=linear) -> 544 params",
+      "residual_blocks": 5,
+      "filters": 68,
+      "kernel_size": 3,
+      "dilation_schedule": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "padding": "causal",
+      "block_structure": "Conv1D(68, K=3) + LayerNorm(68) + SpatialDropout1D(0.1) + Conv1D(68, K=3) + LayerNorm(68) + Residual Add",
+      "block_params": "28,152 params per block (140,760 params across 5 blocks)",
+      "pooling": "GlobalAveragePooling1D -> 0 params",
+      "head": "Dense(1, activation=sigmoid) -> 69 params",
+      "total_trainable_parameters": 141373
+    },
+    "lstm_specification": {
+      "architecture_type": "2-Layer Long Short-Term Memory (LSTM)",
+      "input_dimension": 7,
+      "sequence_length": 32,
+      "layer_1": "LSTM(units=107, return_sequences=True, dropout=0.1) -> 49,220 params",
+      "layer_2": "LSTM(units=107, return_sequences=False, dropout=0.1) -> 92,020 params",
+      "head": "Dense(1, activation=sigmoid) -> 108 params",
+      "total_trainable_parameters": 141348
+    },
+    "parameter_parity": {
+      "tcn_parameters": 141373,
+      "lstm_parameters": 141348,
+      "absolute_difference": 25,
+      "percentage_difference": 0.017684,
+      "tolerance_target": "< 1.0%"
+    }
+  },
+  "training_protocol": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "BinaryCrossentropy()",
+    "batch_size": 256,
+    "max_epochs": 15,
+    "early_stopping": {
+      "monitored_metric": "val_loss",
+      "patience": 3,
+      "mode": "min",
+      "restore_best_weights": true
+    },
+    "seed": 42,
+    "shuffle": "deterministic_per_epoch"
+  },
+  "timing_and_profiling_protocol": {
+    "clock_source": "time.perf_counter_ns()",
+    "primary_training_metric": "total_fit_wall_time_sec (End-to-end wall-clock time of model.fit)",
+    "epoch_timing_definition": "epoch wall-clock time including validation overhead (measured from on_epoch_begin to on_epoch_end; includes validation evaluation occurring before on_epoch_end)",
+    "training_metrics": [
+      "total_fit_wall_time_sec",
+      "mean_epoch_wall_clock_time_including_val_overhead_sec",
+      "median_epoch_wall_clock_time_including_val_overhead_sec",
+      "time_to_best_checkpoint_sec",
+      "executed_epochs",
+      "peak_rss_memory_mb"
+    ],
+    "inference_metrics": [
+      "batch_latency_mean_ms",
+      "batch_latency_median_ms",
+      "batch_latency_p95_ms",
+      "batch_latency_p99_ms",
+      "throughput_samples_per_sec",
+      "inference_peak_rss_mb"
+    ],
+    "pre_registered_inference_batch_sizes": [
+      1,
+      16,
+      64
+    ],
+    "inference_warmup_iterations": 10,
+    "inference_timed_iterations": 100,
+    "execution_device": "CPU-only, isolated core thread pinning"
+  },
+  "environment_gate": {
+    "os": "Windows 10",
+    "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "physical_cores": 16,
+    "logical_processors": 24,
+    "ram_gb": 15.67,
+    "python_version": "3.9.10",
+    "tensorflow_version": "2.20.0",
+    "keras_version": "3.10.0",
+    "numpy_version": "2.0.2",
+    "onednn_enabled": true,
+    "intra_op_threads": 16,
+    "inter_op_threads": 2
+  },
+  "stop_conditions": [
+    "1. Split non-reproducibility: Run assignment differs from lo2_cv_split.",
+    "2. Source leakage: Any shared run_id detected between training and validation/eval.",
+    "3. Tensor dimension mismatch: Input tensor shape differs from (B, 32, 7).",
+    "4. Capacity mismatch: Trainable parameter count difference exceeds 0.5% (design is 0.0177%).",
+    "5. Evaluation partition contamination: Locked 22-run evaluation partition accessed before final lock release.",
+    "6. Hardware environment gate failure: CPU core count, thread allocation, or core software versions deviate from Section 15.",
+    "7. Timing non-monotonicity: Negative elapsed delta detected in perf_counter_ns.",
+    "8. Sample array discrepancy: TCN and LSTM receive differing training sequence arrays."
+  ],
+  "limitations": [
+    "1. Synthetic Workload: All runs execute 54 synthetic test scripts.",
+    "2. Inverted Class Distribution: Anomalies comprise 98.27% of the raw data. Handled via 1:1 training undersampling.",
+    "3. Structural Feature Signal: The 7 API features provide limited discrimination between normal and anomalous endpoints for certain microservices.",
+    "4. Categorical-ID Mapping Limitation: api_id and service_id are numeric mapped identifiers rather than learned categorical embeddings. Both TCN and LSTM receive exactly the same representation, preserving computational fairness. However, numeric ID encoding may impose an artificial ordinal relationship; this is a representation limitation of the benchmark and should not be interpreted as semantic ordering.",
+    "5. Single-Socket CPU Benchmark: Results reflect CPU execution on modern x86-64 architecture; GPU scaling characteristics are not profiled."
+  ],
+  "final_decision": "LOCKED PROTOCOL DESIGN \u2014 ZERO MODELS TRAINED (Task 3 authorization: CONDITIONAL GO / pending review of this amended protocol.)"
+}

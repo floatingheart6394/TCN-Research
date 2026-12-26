@@ -1,0 +1,37 @@
+{
+  "experiment": "LO2_STRUCTURED_TCN_V2",
+  "fold": 1,
+  "sequence_length": 32,
+  "api_vocab_size": 23,
+  "service_vocab_size": 6,
+  "train_sequences": 37636,
+  "validation_sequences": 203731,
+  "train_normal": 18818,
+  "train_anomaly": 18818,
+  "validation_normal": 3538,
+  "validation_anomaly": 200193,
+  "parameter_count": 138482,
+  "threshold": 0.47418928146362305,
+  "accuracy": 0.9826339634125391,
+  "macro_f1": 0.4956204632554639,
+  "balanced_accuracy": 0.5,
+  "roc_auc": 0.5090741864569882,
+  "pr_auc": 0.9831526604300449,
+  "normal_f1": 0.0,
+  "anomaly_f1": 0.9912409265109278,
+  "confusion_matrix": [
+    [
+      0,
+      3538
+    ],
+    [
+      0,
+      200193
+    ]
+  ],
+  "probability_min": 0.47418928146362305,
+  "probability_max": 0.5210338830947876,
+  "probability_mean": 0.495984822511673,
+  "probability_median": 0.49606844782829285,
+  "probability_std": 0.003980524837970734
+}

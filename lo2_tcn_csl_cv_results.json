@@ -1,0 +1,30 @@
+[
+  {
+    "fold": 1,
+    "loss_type": "csl",
+    "train_sequences": 833313,
+    "validation_sequences": 203731,
+    "train_normal": 14098,
+    "train_anomalous": 819215,
+    "val_normal": 3538,
+    "val_anomalous": 200193,
+    "normal_weight": 29.554298482054193,
+    "anomaly_weight": 0.508604578773582,
+    "accuracy": 0.017366036587460918,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5089587170483366,
+    "pr_auc": 0.9830812408811407,
+    "confusion_matrix": [
+      [
+        3538,
+        0
+      ],
+      [
+        200193,
+        0
+      ]
+    ]
+  }
+]

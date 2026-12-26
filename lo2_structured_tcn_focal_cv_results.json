@@ -1,0 +1,347 @@
+[
+  {
+    "fold": 1,
+    "method": "controlled_undersampling_focal_loss",
+    "focal_alpha": 0.5,
+    "focal_gamma": 2.0,
+    "sequence_length": 32,
+    "features_per_event": 9,
+    "training_sequences_original": 833313,
+    "training_sequences_used": 28196,
+    "training_normal": 14098,
+    "training_anomaly": 14098,
+    "validation_sequences": 203731,
+    "validation_normal": 3538,
+    "validation_anomaly": 200193,
+    "best_threshold": {
+      "threshold": 0.05,
+      "accuracy": 0.9826339634125391,
+      "precision": 0.9826339634125391,
+      "recall": 1.0,
+      "f1": 0.9912409265109279,
+      "macro_f1": 0.49562046325546394,
+      "balanced_accuracy": 0.5,
+      "normal_precision": 0.0,
+      "normal_recall": 0.0,
+      "normal_f1": 0.0,
+      "anomaly_precision": 0.9826339634125391,
+      "anomaly_recall": 1.0,
+      "anomaly_f1": 0.9912409265109279,
+      "confusion_matrix": [
+        [
+          0,
+          3538
+        ],
+        [
+          0,
+          200193
+        ]
+      ],
+      "roc_auc": 0.4943699240684509,
+      "pr_auc": 0.9827259182929993
+    },
+    "default_threshold": {
+      "threshold": 0.5,
+      "accuracy": 0.022446264927772405,
+      "precision": 1.0,
+      "recall": 0.005170010939443437,
+      "f1": 0.01028683880970839,
+      "macro_f1": 0.022298689631877866,
+      "balanced_accuracy": 0.5025850054697217,
+      "normal_precision": 0.01745471050242728,
+      "normal_recall": 1.0,
+      "normal_f1": 0.03431054045404734,
+      "anomaly_precision": 1.0,
+      "anomaly_recall": 0.005170010939443437,
+      "anomaly_f1": 0.01028683880970839,
+      "confusion_matrix": [
+        [
+          3538,
+          0
+        ],
+        [
+          199158,
+          1035
+        ]
+      ],
+      "roc_auc": 0.4943699240684509,
+      "pr_auc": 0.9827259182929993
+    }
+  },
+  {
+    "fold": 2,
+    "method": "controlled_undersampling_focal_loss",
+    "focal_alpha": 0.5,
+    "focal_gamma": 2.0,
+    "sequence_length": 32,
+    "features_per_event": 9,
+    "training_sequences_original": 816107,
+    "training_sequences_used": 28216,
+    "training_normal": 14108,
+    "training_anomaly": 14108,
+    "validation_sequences": 220937,
+    "validation_normal": 3528,
+    "validation_anomaly": 217409,
+    "best_threshold": {
+      "threshold": 0.05,
+      "accuracy": 0.9840316470306015,
+      "precision": 0.9840316470306015,
+      "recall": 1.0,
+      "f1": 0.9919515633768758,
+      "macro_f1": 0.4959757816884379,
+      "balanced_accuracy": 0.5,
+      "normal_precision": 0.0,
+      "normal_recall": 0.0,
+      "normal_f1": 0.0,
+      "anomaly_precision": 0.9840316470306015,
+      "anomaly_recall": 1.0,
+      "anomaly_f1": 0.9919515633768758,
+      "confusion_matrix": [
+        [
+          0,
+          3528
+        ],
+        [
+          0,
+          217409
+        ]
+      ],
+      "roc_auc": 0.5094747543334961,
+      "pr_auc": 0.9848341345787048
+    },
+    "default_threshold": {
+      "threshold": 0.5,
+      "accuracy": 0.7692419105898967,
+      "precision": 0.9840385308933537,
+      "recall": 0.7781186611409832,
+      "f1": 0.8690470380635102,
+      "macro_f1": 0.449442359776936,
+      "balanced_accuracy": 0.5001704416816026,
+      "normal_precision": 0.015992493319462293,
+      "normal_recall": 0.2222222222222222,
+      "normal_f1": 0.029837681490361746,
+      "anomaly_precision": 0.9840385308933537,
+      "anomaly_recall": 0.7781186611409832,
+      "anomaly_f1": 0.8690470380635102,
+      "confusion_matrix": [
+        [
+          784,
+          2744
+        ],
+        [
+          48239,
+          169170
+        ]
+      ],
+      "roc_auc": 0.5094747543334961,
+      "pr_auc": 0.9848341345787048
+    }
+  },
+  {
+    "fold": 3,
+    "method": "controlled_undersampling_focal_loss",
+    "focal_alpha": 0.5,
+    "focal_gamma": 2.0,
+    "sequence_length": 32,
+    "features_per_event": 9,
+    "training_sequences_original": 822656,
+    "training_sequences_used": 28228,
+    "training_normal": 14114,
+    "training_anomaly": 14114,
+    "validation_sequences": 214388,
+    "validation_normal": 3522,
+    "validation_anomaly": 210866,
+    "best_threshold": {
+      "threshold": 0.05,
+      "accuracy": 0.9835718417075583,
+      "precision": 0.9835718417075583,
+      "recall": 1.0,
+      "f1": 0.9917178909545824,
+      "macro_f1": 0.4958589454772912,
+      "balanced_accuracy": 0.5,
+      "normal_precision": 0.0,
+      "normal_recall": 0.0,
+      "normal_f1": 0.0,
+      "anomaly_precision": 0.9835718417075583,
+      "anomaly_recall": 1.0,
+      "anomaly_f1": 0.9917178909545824,
+      "confusion_matrix": [
+        [
+          0,
+          3522
+        ],
+        [
+          0,
+          210866
+        ]
+      ],
+      "roc_auc": 0.5195140838623047,
+      "pr_auc": 0.9851614236831665
+    },
+    "default_threshold": {
+      "threshold": 0.5,
+      "accuracy": 0.03245517472992891,
+      "precision": 1.0,
+      "recall": 0.016294708487854845,
+      "f1": 0.032066896249218386,
+      "macro_f1": 0.03245501903763362,
+      "balanced_accuracy": 0.5081473542439274,
+      "normal_precision": 0.01669574121127081,
+      "normal_recall": 1.0,
+      "normal_f1": 0.03284314182604885,
+      "anomaly_precision": 1.0,
+      "anomaly_recall": 0.016294708487854845,
+      "anomaly_f1": 0.032066896249218386,
+      "confusion_matrix": [
+        [
+          3522,
+          0
+        ],
+        [
+          207430,
+          3436
+        ]
+      ],
+      "roc_auc": 0.5195140838623047,
+      "pr_auc": 0.9851614236831665
+    }
+  },
+  {
+    "fold": 4,
+    "method": "controlled_undersampling_focal_loss",
+    "focal_alpha": 0.5,
+    "focal_gamma": 2.0,
+    "sequence_length": 32,
+    "features_per_event": 9,
+    "training_sequences_original": 834332,
+    "training_sequences_used": 28220,
+    "training_normal": 14110,
+    "training_anomaly": 14110,
+    "validation_sequences": 202712,
+    "validation_normal": 3526,
+    "validation_anomaly": 199186,
+    "best_threshold": {
+      "threshold": 0.05,
+      "accuracy": 0.9826058644776826,
+      "precision": 0.9826058644776826,
+      "recall": 1.0,
+      "f1": 0.991226629642347,
+      "macro_f1": 0.4956133148211735,
+      "balanced_accuracy": 0.5,
+      "normal_precision": 0.0,
+      "normal_recall": 0.0,
+      "normal_f1": 0.0,
+      "anomaly_precision": 0.9826058644776826,
+      "anomaly_recall": 1.0,
+      "anomaly_f1": 0.991226629642347,
+      "confusion_matrix": [
+        [
+          0,
+          3526
+        ],
+        [
+          0,
+          199186
+        ]
+      ],
+      "roc_auc": 0.4950886070728302,
+      "pr_auc": 0.9826974868774414
+    },
+    "default_threshold": {
+      "threshold": 0.5,
+      "accuracy": 0.2984184458739492,
+      "precision": 0.9825176602124308,
+      "recall": 0.2911801030192885,
+      "f1": 0.4492268131068055,
+      "macro_f1": 0.2415555356641108,
+      "balanced_accuracy": 0.49924858809501005,
+      "normal_precision": 0.017357897007955123,
+      "normal_recall": 0.7073170731707317,
+      "normal_f1": 0.03388425822141611,
+      "anomaly_precision": 0.9825176602124308,
+      "anomaly_recall": 0.2911801030192885,
+      "anomaly_f1": 0.4492268131068055,
+      "confusion_matrix": [
+        [
+          2494,
+          1032
+        ],
+        [
+          141187,
+          57999
+        ]
+      ],
+      "roc_auc": 0.4950886070728302,
+      "pr_auc": 0.9826974868774414
+    }
+  },
+  {
+    "fold": 5,
+    "method": "controlled_undersampling_focal_loss",
+    "focal_alpha": 0.5,
+    "focal_gamma": 2.0,
+    "sequence_length": 32,
+    "features_per_event": 9,
+    "training_sequences_original": 841768,
+    "training_sequences_used": 28228,
+    "training_normal": 14114,
+    "training_anomaly": 14114,
+    "validation_sequences": 195276,
+    "validation_normal": 3522,
+    "validation_anomaly": 191754,
+    "best_threshold": {
+      "threshold": 0.05,
+      "accuracy": 0.9819639894303448,
+      "precision": 0.9819639894303448,
+      "recall": 1.0,
+      "f1": 0.9908999302379662,
+      "macro_f1": 0.4954499651189831,
+      "balanced_accuracy": 0.5,
+      "normal_precision": 0.0,
+      "normal_recall": 0.0,
+      "normal_f1": 0.0,
+      "anomaly_precision": 0.9819639894303448,
+      "anomaly_recall": 1.0,
+      "anomaly_f1": 0.9908999302379662,
+      "confusion_matrix": [
+        [
+          0,
+          3522
+        ],
+        [
+          0,
+          191754
+        ]
+      ],
+      "roc_auc": 0.5071545243263245,
+      "pr_auc": 0.9827028512954712
+    },
+    "default_threshold": {
+      "threshold": 0.5,
+      "accuracy": 0.11281468280792314,
+      "precision": 0.9822303282959874,
+      "recall": 0.09829781908069714,
+      "f1": 0.1787109375,
+      "macro_f1": 0.10706626114232105,
+      "balanced_accuracy": 0.5007389152189403,
+      "normal_precision": 0.01806503640266688,
+      "normal_recall": 0.9031800113571834,
+      "normal_f1": 0.035421584784642114,
+      "anomaly_precision": 0.9822303282959874,
+      "anomaly_recall": 0.09829781908069714,
+      "anomaly_f1": 0.1787109375,
+      "confusion_matrix": [
+        [
+          3181,
+          341
+        ],
+        [
+          172905,
+          18849
+        ]
+      ],
+      "roc_auc": 0.5071545243263245,
+      "pr_auc": 0.9827028512954712
+    }
+  }
+]

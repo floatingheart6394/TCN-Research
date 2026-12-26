@@ -1,0 +1,65 @@
+{
+  "model": "causal_temporal_tcn",
+  "sequence_length": 32,
+  "features": [
+    "delta_prev",
+    "past_event_count",
+    "past_time_span",
+    "past_error_density",
+    "past_exception_density",
+    "past_validation_density",
+    "past_error_count",
+    "past_exception_count",
+    "past_validation_count",
+    "error_flag",
+    "exception_flag",
+    "authentication_failure",
+    "validation_flag",
+    "prev_error_flag",
+    "prev_exception_flag",
+    "prev_validation_flag",
+    "api_changed_prev",
+    "handler_changed_prev",
+    "exception_transition_prev",
+    "error_transition_prev",
+    "status_error_transition",
+    "current_error_after_clean",
+    "current_exception_after_clean",
+    "current_validation_after_error"
+  ],
+  "filters": 32,
+  "kernel_size": 3,
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "dropout": 0.15,
+  "learning_rate": 0.001,
+  "epochs_requested": 25,
+  "batch_size": 256,
+  "train_sequences": 2756,
+  "test_sequences": 37328,
+  "roc_auc": 0.5343201539002331,
+  "pr_auc": 0.9861777329479182,
+  "balanced_accuracy": 0.5350137137152591,
+  "macro_f1": 0.2570258113421902,
+  "normal_f1": 0.03535565652323317,
+  "anomaly_f1": 0.47869596616114723,
+  "confusion_matrix": [
+    [
+      463,
+      151
+    ],
+    [
+      25114,
+      11600
+    ]
+  ],
+  "probability_min": 0.148179829120636,
+  "probability_max": 0.9156285524368286,
+  "probability_mean": 0.4819154441356659,
+  "probability_std": 0.0469399131834507
+}
